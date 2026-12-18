@@ -26,3 +26,6 @@ Both services are deployed as individual Docker containers using Docker build an
 ## Objective
 
 Demonstrate Docker container deployment and integration with the Backstage Developer Portal.
+
+
+## Backstage Docker testing
