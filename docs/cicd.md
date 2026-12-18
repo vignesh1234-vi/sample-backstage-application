@@ -4,7 +4,10 @@
 
 - Workflow file: .github/workflows/ci.yml
 - Branch: backstage-integration
-- Runner: GitHub-hosted Ubuntu
+- Runner: Self-hosted Linux X64
+- Deployment platform: AWS EC2
+- Container runtime: Docker
+- Concurrency control: Enabled
 
 ## Pipeline Stages
 
@@ -12,7 +15,7 @@
 2. Generate unique Docker image tag
 3. Build backend Docker image
 4. Build frontend Docker image
-5. Create Docker network
+5. Create Docker network if not available
 6. Stop existing containers
 7. Remove existing containers
 8. Deploy backend container
@@ -30,7 +33,12 @@ Docker image tags are generated dynamically using:
 
 ## Deployment Environment
 
-The pipeline performs a temporary test deployment
-on the GitHub-hosted runner.
+The pipeline is configured to execute on a self-hosted
+GitHub Actions runner installed on AWS EC2.
 
-The existing AWS EC2 deployment remains unaffected.
+Each successful deployment replaces the existing
+frontend and backend containers with newly built images.
+
+## Application URL
+
+http://98.95.98.167:8080/
