@@ -1,0 +1,80 @@
+name: Sample Backstage Application CI-CD
+
+on:
+  push:
+    branches:
+      - backstage-integration
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Generate Docker image tag
+        run: |
+          IMAGE_TAG="$(date -u +%Y%m%d)-$(git rev-parse --short HEAD)-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          echo "IMAGE_TAG=$IMAGE_TAG" >> "$GITHUB_ENV"
+          echo "Generated image tag: $IMAGE_TAG"
+
+      - name: Build backend Docker image
+        run: docker build -t sample-backend:${IMAGE_TAG} ./backend
+
+      - name: Build frontend Docker image
+        run: docker build -t sample-frontend:${IMAGE_TAG} ./frontend
+
+      - name: Create Docker network
+        run: |
+          docker network inspect backstage-app-network >/dev/null 2>&1 || \
+          docker network create backstage-app-network
+
+      - name: Stop existing containers
+        run: |
+          docker stop sample-frontend sample-backend || true
+
+      - name: Remove existing containers
+        run: |
+          docker rm sample-frontend sample-backend || true
+
+      - name: Deploy backend container
+        run: |
+          docker run -d \
+            --name sample-backend \
+            --network backstage-app-network \
+            --network-alias backend \
+            --restart unless-stopped \
+            sample-backend:${IMAGE_TAG}
+
+      - name: Deploy frontend container
+        run: |
+          docker run -d \
+            --name sample-frontend \
+            --network backstage-app-network \
+            --restart unless-stopped \
+            -p 8080:3000 \
+            sample-frontend:${IMAGE_TAG}
+
+      - name: Verify running containers
+        run: docker ps
+
+      - name: Verify frontend application
+        run: |
+          curl --fail --retry 10 --retry-all-errors \
+            --retry-delay 2 http://localhost:8080/
+
+      - name: Verify backend connectivity
+        run: |
+          curl --fail --retry 10 --retry-all-errors \
+            --retry-delay 2 http://localhost:8080/users
+
+      - name: Deployment completion
+        run: |
+          echo "Application deployed successfully"
+          echo "Backend image: sample-backend:${IMAGE_TAG}"
+          echo "Frontend image: sample-frontend:${IMAGE_TAG}"

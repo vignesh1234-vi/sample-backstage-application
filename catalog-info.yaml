@@ -1,0 +1,56 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: sample-backstage-application
+  title: Sample Backstage Application
+  description: Docker-based frontend and backend microservices application
+spec:
+  owner: user:guest
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample-frontend
+  title: Sample Frontend Application
+  description: Node.js frontend dashboard deployed using Docker
+  annotations:
+    github.com/project-slug: vignesh1234-vi/sample-backstage-application
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - nodejs
+    - express
+    - docker
+    - frontend
+  links:
+    - url: http://98.95.98.167:8080/
+      title: Live Application
+      icon: dashboard
+spec:
+  type: website
+  lifecycle: experimental
+  owner: user:guest
+  system: sample-backstage-application
+  dependsOn:
+    - component:default/sample-backend
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample-backend
+  title: Sample Backend Application
+  description: Node.js backend service deployed using Docker
+  annotations:
+    github.com/project-slug: vignesh1234-vi/sample-backstage-application
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - nodejs
+    - express
+    - docker
+    - backend
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:guest
+  system: sample-backstage-application

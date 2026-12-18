@@ -1,0 +1,11 @@
+site_name: Sample Backstage Application
+site_description: Technical documentation for the Docker-based microservices application
+
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Docker Deployment: deployment.md
+  - CI/CD Pipeline: cicd.md
+
+plugins:
+  - techdocs-core
