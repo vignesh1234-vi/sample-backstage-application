@@ -34,6 +34,8 @@ spec:
   system: sample-backstage-application
   dependsOn:
     - component:default/sample-backend
+  consumesApis:
+    - employee-rest-api
 
 ---
 apiVersion: backstage.io/v1alpha1
@@ -56,3 +58,24 @@ spec:
   lifecycle: experimental
   owner: user:guest
   system: sample-backstage-application
+  providesApis:
+    - employee-rest-api
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: employee-rest-api
+  title: Employee REST API
+  description: REST APIs provided by the Sample Backend Application
+  tags:
+    - rest
+    - openapi
+    - nodejs
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: user:guest
+  system: sample-backstage-application
+  definition:
+    $text: ./openapi.yaml

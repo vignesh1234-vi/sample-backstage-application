@@ -1,0 +1,142 @@
+openapi: 3.0.3
+
+info:
+  title: Employee REST API
+  description: REST APIs provided by the Sample Backend Application.
+  version: 1.0.0
+
+servers:
+  - url: http://backend:4000
+    description: Internal Docker network
+
+tags:
+  - name: Health
+  - name: Employees
+  - name: Testing
+
+paths:
+  /health:
+    get:
+      tags:
+        - Health
+      summary: Check backend health
+      operationId: getHealth
+      responses:
+        '200':
+          description: Backend is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: Backend is healthy
+
+  /users:
+    get:
+      tags:
+        - Employees
+      summary: Retrieve all employees
+      operationId: getUsers
+      responses:
+        '200':
+          description: Employees retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Users retrieved successfully
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Employee'
+
+  /users/{id}:
+    get:
+      tags:
+        - Employees
+      summary: Retrieve employee by ID
+      operationId: getUserById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Employee ID
+          schema:
+            type: integer
+          example: 1
+      responses:
+        '200':
+          description: Employee retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: User not found
+
+  /slow:
+    get:
+      tags:
+        - Testing
+      summary: Simulate a slow API response
+      operationId: getSlowResponse
+      responses:
+        '200':
+          description: Response after five seconds
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Slow API completed
+                  delay:
+                    type: string
+                    example: 5 seconds
+
+  /error:
+    get:
+      tags:
+        - Testing
+      summary: Simulate a server error
+      operationId: getError
+      responses:
+        '500':
+          description: Simulated server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Simulated server error
+
+components:
+  schemas:
+    Employee:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Vignesh
+        role:
+          type: string
+          example: DevOps Developer
