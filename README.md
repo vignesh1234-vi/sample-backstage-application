@@ -56,3 +56,6 @@ The application will be deployed on AWS EC2 using Docker Compose.
 - Monitor application metrics using Prometheus
 - Analyze distributed traces using Jaeger
 - Build observability dashboards using Grafana
+
+
+# Testing for Backstage docker details changing
