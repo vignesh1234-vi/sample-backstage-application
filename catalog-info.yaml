@@ -17,6 +17,7 @@ metadata:
   annotations:
     github.com/project-slug: vignesh1234-vi/sample-backstage-application
     backstage.io/techdocs-ref: dir:.
+    backstage-coe.io/docker-container: sample-frontend
   tags:
     - nodejs
     - express
@@ -44,6 +45,7 @@ metadata:
   annotations:
     github.com/project-slug: vignesh1234-vi/sample-backstage-application
     backstage.io/techdocs-ref: dir:.
+    backstage-coe.io/docker-container: sample-backend
   tags:
     - nodejs
     - express
