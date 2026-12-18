@@ -1,5 +1,6 @@
 
 const express = require("express");
+const path = require("path");
 
 const app = express();
 const PORT = 3000;
@@ -7,11 +8,7 @@ const PORT = 3000;
 const BACKEND_URL = "http://backend:4000";
 
 app.get("/", (req, res) => {
-  res.json({
-    message: "Welcome to OpenTelemetry COE Application",
-    service: "Frontend",
-    status: "Running"
-  });
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
 app.get("/users", async (req, res) => {
